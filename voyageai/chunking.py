@@ -1,8 +1,6 @@
 from itertools import chain
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-
 DEFAULT_CHUNK_SIZE = 2048
 SEPARATORS = [
     "\n\n",
@@ -87,9 +85,21 @@ def validate_and_normalize_contextualized_inputs(
 
 
 def default_chunk_fn(chunk_size: int = DEFAULT_CHUNK_SIZE) -> Callable[[str], List[str]]:
+    """Simple wrapper for LangChain ``RecursiveCharacterTextSplitter``.
+
+    Requires the optional ``chunking`` extra::
+
+        pip install voyageai[chunking]
     """
-    Simple wrapper for LangChain RecursiveCharacterTextSplitter.
-    """
+    try:
+        from langchain_text_splitters import RecursiveCharacterTextSplitter
+    except ImportError as exc:  # pragma: no cover - exercised in tests
+        raise ImportError(
+            "voyageai.chunking.default_chunk_fn requires the optional "
+            "'chunking' extra. Install with: pip install voyageai[chunking] "
+            "(or supply your own chunk_fn= to contextualized_embed)."
+        ) from exc
+
     splitter = RecursiveCharacterTextSplitter(
         separators=SEPARATORS,
         keep_separator="end",

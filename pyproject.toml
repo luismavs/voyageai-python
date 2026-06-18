@@ -19,8 +19,11 @@ aiolimiter = "*"
 pillow = "*"
 pydantic = ">=2.7.4"
 tokenizers = ">=0.14.0"
-langchain-text-splitters = ">=0.3.8"
+langchain-text-splitters = {version = ">=0.3.8", optional = true}
 ffmpeg-python = "*"
+
+[tool.poetry.extras]
+chunking = ["langchain-text-splitters"]
 
 [tool.poetry.group.test.dependencies]
 pytest = "^7.4.2"

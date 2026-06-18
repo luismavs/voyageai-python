@@ -39,6 +39,6 @@ jobs:
         sudo apt-get install -y ffmpeg
         ffmpeg -version
     - name: Install package
-      run: $POETRY_HOME/bin/poetry install
+      run: $POETRY_HOME/bin/poetry install --with test --extras chunking
     - name: Run tests
       run: $POETRY_HOME/bin/poetry run pytest
